@@ -1,0 +1,193 @@
+---
+title: Betting Apps
+description: A mixed-method, multi-source study that links betting-app promotion on social media to the downstream harms users report after installing.
+date: '2026-01-15'
+categories:
+  - india
+  - betting apps
+  - online harms
+  - meta ads
+author: 'Aatman Vaidya'
+twitterHandle: '@aatman_vaidya'
+---
+
+<script>
+	import Header from '$components/primary/Header.svelte';
+	import OpeningScroller from '$components/primary/OpeningScroller.svelte';
+	import SectionBreak from '$components/primary/SectionBreak.svelte';
+	import BreakoutContent from '$components/primary/BreakoutContent.svelte';
+	import IntersectionObserver from '$components/primary/IntersectionObserver.svelte';
+	import Crowd from '$components/charts/Crowd.svelte';
+
+	import adCasino from '$assets/ads/03-casino-games-slot-machine.png';
+	import adCrypto from '$assets/ads/04-crypto-trading.png';
+	import adAiNews from '$assets/ads/05-ai-gen.png';
+	import adDeepfake from '$assets/ads/06-predection-deepfake.png';
+	import adDeepfakeCelebrity from '$assets/ads/07-prediction-game-deepfake-celebrity.png';
+	import adTestimonial from '$assets/ads/08-stake-real-testimonal.png';
+</script>
+
+<OpeningScroller />
+
+<Header
+	title="Quantifying the Illicit Ecosystem of Online Betting Apps"
+	subtitle="A mixed-method, multi-source study that links betting-app promotion on social media to the downstream harms users report after they install."
+/>
+
+## Why this matters
+
+Online betting and gambling apps have expanded rapidly in India, often alongside a quiet growth in <span class="harm">financial loss</span>, debt stress, and addictive use. Most studies of this ecosystem only see one slice of it — either the legal definitions, the ad campaigns, or the clinical outcomes — and the dots between them remain unconnected.
+
+Our paper argues that the key empirical challenge is not only **what these apps do**, but **how they recruit**. For most users, the entry point is not an app-store search. It is a deluge of promotion on the platforms they already live on — short-form ads, influencer endorsements, &ldquo;lifestyle&rdquo; posts that frame betting as a low-risk extension of sports fandom or a viable path to quick income.
+
+We address this fragmentation with a mixed-method, multi-source design that treats _promotion_ and _harm_ as linked and measurable stages.
+
+<SectionBreak
+	caption="A small slice of what circulates on Indian Instagram every day."
+	image={adDeepfakeCelebrity}
+/>
+
+## Three lenses on one ecosystem
+
+We compiled three complementary datasets, each opening a different window onto the same machine.
+
+#### 1. <span class="stat">29,772</span> Meta ads
+
+We queried Meta&rsquo;s Ad Library with an extensive keyword list and pulled <span class="stat">~340,000</span> ads spanning 2023&ndash;2025. After filtering keyword spillover and unrelated content we kept **29,772** ads that genuinely promote betting, gambling or real-money gaming. For each, we downloaded the creative — over 14,000 images and 9,500 videos — and one author hand-annotated every single one of the relevant 10,526 along eight dimensions: app, category, persuasive strategy, harmful narratives, media authenticity, and more.
+
+#### 2. <span class="stat">2,695</span> Instagram posts
+
+To see how the same content circulates **outside** the top-down ad push, we collected up to 200 posts each from ten betting-linked hashtags. This corpus is small and qualitative on purpose — it lets us look closely at how community-style content does the work that explicit ads can no longer be allowed to do.
+
+#### 3. <span class="stat">329,501</span> Google Play one-star reviews
+
+Once we identified the **58 apps** that ads and posts repeatedly pointed at, we scraped every one-star review on the Play Store for that set. One-star reviews concentrate complaint narratives. They are not a representative survey, but they are a vast repository of harm reports that is otherwise impossible to see from the outside.
+
+<BreakoutContent>
+
+We connect these layers by building a **shared narrative codebook** across paid and organic promotion and mapping those coded narratives to review topics. This lets us test where recruitment promises and user complaints align — and where they diverge.
+
+</BreakoutContent>
+
+<SectionBreak caption="An &lsquo;earnings&rsquo; trading-bot ad from Meta. Trading and crypto framing is a major paid-ad strategy, but barely visible in organic posts." image={adCrypto} />
+
+## What we found on Meta
+
+In the Meta ad corpus, a dominant set of narratives presents betting as **simple, quick, and highly winnable**, often emphasising low effort and high returns.
+
+- **Casino games** accounted for <span class="stat">49.5%</span> of relevant ads, **sports betting** <span class="stat">26.6%</span>, **trading / crypto** <span class="stat">20.1%</span>, and **lottery / jackpots** <span class="stat">18.9%</span>.
+- Almost every Meta ad (<span class="stat">99.8%</span>) focused on user acquisition; <span class="stat">85.9%</span> emphasised specific product features like instant withdrawal or sign-up bonus — a feature-first, conversion-oriented push.
+- Two harmful frames are nearly universal: the **Easy Money narrative** (<span class="stat">99.4%</span>) and **Risk Minimization** (<span class="stat">98.4%</span>). Both promise earnings and downplay the risk that money travels in only one direction.
+- A striking <span class="stat">14.8%</span> of paid creatives contained **AI-manipulated media**, including news-like overlays and deepfakes of public figures.
+
+This is industrialised, A/B-testable persuasion, and the synthetic media is part of the product — a low-cost way to manufacture credibility at scale.
+
+## What we found on Instagram
+
+Instagram posts package the same offer differently. They lean on **General Promotion** (<span class="stat">95.7%</span>), **Celebrity Endorsement** (<span class="stat">9.9%</span>) and **Emotional Appeals** (<span class="stat">9.6%</span>) far more than paid ads.
+
+Where Meta ads sell features, Instagram posts sell **identity and community**. Many accounts are not casual fans posting about betting; around 90% of the accounts we reviewed are dedicated promotion accounts that **structurally resemble well-resourced influencer infrastructure** rather than organic conversation.
+
+A clear cross-platform asymmetry: **trading / crypto** framing dominates paid Meta ads (20.1%) but is nearly absent on Instagram (2.4%) — paid advertising is doing the heavy lifting of camouflaging gambling as &ldquo;trading&rdquo; or &ldquo;automation&rdquo;, while organic content does not bother.
+
+<SectionBreak caption="Deepfaked celebrity endorsements are a recurring tactic. AI-manipulated media appeared in 14.8% of paid creatives we annotated." image={adDeepfake} />
+
+## What happens after install
+
+The promotional channels argue that betting is _leisure_ or _skill_. The Google Play reviews tell a different story.
+
+We applied BERTopic to **329,501** one-star reviews and consolidated 220 topics into broader harm themes:
+
+- **Financial Loss and Scam**: <span class="stat">95,158</span> reviews (<span class="stat">28.9%</span>)
+- **Miscellaneous Negative Reactions**: <span class="stat">59,626</span> (<span class="stat">18.1%</span>)
+- **Technical Problems &amp; Reliability**: <span class="stat">42,044</span> (<span class="stat">12.8%</span>)
+- **User Experience &amp; Usability**: <span class="stat">39,331</span> (<span class="stat">11.9%</span>)
+- **Gameplay Fairness and Bots**: <span class="stat">38,846</span> (<span class="stat">11.8%</span>)
+
+Roughly **60% of one-star reviews** are explicit complaints about loss, unfairness, or deception. Reading them is hard. Users repeatedly describe what looks like **dynamic difficulty adjustment** — a perception that the algorithm changes as soon as you spend real money — and a slow transition from compulsion to anger to mental-health strain.
+
+<blockquote>
+<p>&ldquo;Don't spend any money. As soon as you make a purchase you will always lose.&rdquo;</p>
+</blockquote>
+
+<blockquote>
+<p>&ldquo;This game sucks the life out of you. It triggers depression because they up your betting levels even if you dont win... they will leave you with nothing.&rdquo;</p>
+</blockquote>
+
+<blockquote>
+<p>&ldquo;Creates suicidal depression if played.&rdquo;</p>
+</blockquote>
+
+These are not isolated reviews. They are clusters of thousands of users describing the same mechanic, in the same language. When that many strangers reach for the same metaphor — &ldquo;the algorithm changed after I deposited&rdquo; — the most charitable reading is no longer accidental.
+
+<SectionBreak caption="A bait-and-switch creative: a recipe app icon, but the link goes to a casino. We saw this pattern repeat across the dataset." image={adTestimonial} />
+
+## AI as a force multiplier
+
+A key finding from our Meta analysis is the **industrial scale of deceptive persuasion**. The Easy-Money narrative — present in over 99% of annotated ads — is no longer just a rhetorical strategy. It is a manufactured artefact.
+
+Generative AI has dropped the cost of producing high-quality, authoritative-looking content — a &ldquo;CNN-style&rdquo; news clip, a celebrity endorsement — close to zero. This supports a **burn-and-churn** operational playbook: bad actors generate synthetic creatives, run them for a few hours to harvest deposits, and abandon the asset before enforcement catches up. We saw this directly in the data: more than 60% of ads were active for only 1&ndash;3 days, and tens of thousands of ads in the Library were marked &ldquo;removed&rdquo; long after they had served their purpose.
+
+The Playbook is resistant to standard content moderation because the cost of generating new evasive content has dropped to near zero.
+
+## The shadow funnel
+
+Perhaps the biggest challenge for regulation is that the major social platforms are **not where the transaction happens**. They are the top of the funnel.
+
+We observed a consistent operational pattern: ads on Meta redirect to **Telegram channels** for &ldquo;betting tips&rdquo;, to **Google Play listings** for installs, or to **third-party websites** that act as a proxy for unregulated betting. Even when Google Play removes a specific app, the recruitment infrastructure remains intact on Meta, simply redirecting users to a new domain or a new channel.
+
+Unlike YouTube or Twitch — where live gambling streams are a content genre — the Instagram ecosystem appears to be a **signpost** ecosystem. Its job is not to host the community but to direct traffic into the dark.
+
+<BreakoutContent>
+
+The implication is uncomfortable. The platform where harm is sustained is rarely the platform where harm is enforced. Coordinated action across Meta, Google Play, Telegram and offshore domain registrars is what would actually break the funnel.
+
+</BreakoutContent>
+
+## A measurement gap, and a transparency gap
+
+Our results validate two structural claims.
+
+**First**, the ecosystem is not merely &ldquo;risky&rdquo;. It is characterised by a structural **disconnect** between the sanitised promises made during recruitment and the predatory mechanics described after adoption. Aggressive acquisition strategies are inextricably linked to the cascading harms reported in reviews.
+
+**Second**, this measurement gap is enabled by a **transparency gap**. Similar advertisements in the European Union would be subject to strict disclosure under the Digital Services Act. Indian users currently face no such transparency mandate. That regulatory arbitrage allows offshore operators to target users in the Global South with tactics that would be illegal — or immediately flagged — in jurisdictions with stronger digital-services law.
+
+<SectionBreak caption="The same operator, the same brand, the same celebrity, surfacing again and again across creatives." image={adAiNews} />
+
+## What we are not claiming
+
+We try to be careful about what the data can and cannot do:
+
+- Reviews are **not a representative survey**. They concentrate dissatisfied voices and over-represent the cleanest tier of the market (Play Store apps), not sideloaded APKs.
+- Our annotation protocol prioritises **high-level interpretability** over subjective nuance. We only annotated harms that were explicitly present in text or visuals — this likely under-estimates more subtle coercion.
+- Our Instagram analysis is **hashtag-limited**. Private accounts, Stories, and closed communities are not visible here.
+
+These limitations matter, and we name them in detail in the paper.
+
+## What this opens up
+
+This work suggests two immediate directions. First, tracing the **Shadow Funnel** end-to-end — including the Telegram and third-party scripts that sit downstream of the ad. Second, **comparative measurement** of the same ecosystem in jurisdictions with stronger transparency regimes (the EU), to test whether mandated disclosure measurably changes advertiser behaviour.
+
+If you work on platform governance, online-harms policy, public health, or trust &amp; safety — and you want to talk about the shape of this funnel, or how to study it in your jurisdiction — we would love to hear from you.
+
+<div class="mt-16"></div>
+
+---
+
+#### Read the paper
+
+The full paper, [_Quantifying the Illicit Ecosystem of Betting Apps in India_](https://github.com/aatmanvaidya/Quantifying-the-Illicit-Ecosystem-of-Betting-Apps-in-India), is available on GitHub along with the annotated dataset and code.
+
+<div class="text-sm">
+
+  This site reuses the layout and component vocabulary of [Diagram Chasing&rsquo;s _Votes in a Name_](https://diagramchasing.fun/2024/votes-in-a-name) (CC-BY-SA), with thanks to Aman Bhargava and Reechik Banerjee for the original art and scrollytelling components. The artwork in the crowd visualisation is reused under [CC-BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
+
+  Ad screenshots are reproduced from material collected via Meta&rsquo;s public Ad Library and public Instagram posts for the purposes of research, criticism and reporting.
+
+</div>
+
+#### AI disclosure
+
+<p class="text-sm">
+The authors used generative AI tools (Gemini) for writing assistance in parts of the paper. All AI-generated text was double-checked before inclusion. This website was scaffolded with the help of an AI coding assistant; all editorial content was reviewed by the authors.
+</p>
